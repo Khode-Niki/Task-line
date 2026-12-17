@@ -175,7 +175,7 @@ export function WeeklyCard() {
         {/* 7-Day Interactive Persian Timeline Matrix */}
         <div className="relative mt-1 flex flex-1 flex-col justify-center">
           {/* Weekday Headers (شنبه تا جمعه) with persistent Today indicator dot */}
-          <div className="mb-3 grid grid-cols-7 gap-1 text-center">
+          <div className="mb-3 grid grid-cols-7 gap-0.5 text-center">
             {dayBuckets.map((day) => {
               const isSelected = effectiveSelectedIndex === day.index;
               const hasTasks = day.tasks.length > 0;
@@ -190,7 +190,7 @@ export function WeeklyCard() {
                       : `${day.label} ${day.shortDate}`
                   }
                   className={cn(
-                    "relative flex cursor-pointer flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-0.5 py-1 text-[10px] font-medium tracking-tight transition-all xl:text-[11px]",
+                    "relative flex min-w-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-0 py-1 text-[8.5px] font-medium tracking-tighter transition-all 2xl:text-[10px]",
                     isSelected
                       ? "bg-white/22 font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
                       : day.isToday
@@ -199,7 +199,7 @@ export function WeeklyCard() {
                     !hasTasks && !day.isToday && !isSelected && "opacity-55"
                   )}
                 >
-                  <span>{day.label}</span>
+                  <span className="max-w-full truncate">{day.label}</span>
                   {day.isToday && (
                     <span
                       aria-label="امروز"
