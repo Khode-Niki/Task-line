@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dana), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dana), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --glass-blur: 24px;
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-border-strong: rgba(255, 255, 255, 0.36);
+  --glass-highlight-top: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 24px 60px -16px rgba(10, 16, 36, 0.45);
+}
+
+html[data-glass-blur="low"] {
+  --glass-blur: 10px;
+}
+
+html[data-glass-blur="medium"] {
+  --glass-blur: 24px;
+}
+
+html[data-glass-blur="high"] {
+  --glass-blur: 42px;
+}
+
+html[data-density="compact"] {
+  font-size: 14.5px;
+}
+
+html[data-density="comfortable"] {
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-dana), var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  background-color: #0b1024;
+  color: #f8fafc;
+  overflow-x: hidden;
+  font-feature-settings: "ss01" on;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Atmospheric Mesh Gradient & Glass Physics                                  */
+/* -------------------------------------------------------------------------- */
+
+.taskline-canvas {
+  background:
+    radial-gradient(56% 52% at 10% 14%, rgba(242, 186, 224, 0.88) 0%, rgba(224, 162, 232, 0.42) 45%, transparent 78%),
+    radial-gradient(48% 54% at 28% 22%, rgba(125, 230, 248, 0.72) 0%, rgba(129, 178, 252, 0.32) 52%, transparent 80%),
+    radial-gradient(44% 58% at 50% 42%, rgba(124, 88, 226, 0.62) 0%, rgba(79, 70, 229, 0.28) 56%, transparent 82%),
+    radial-gradient(50% 56% at 12% 84%, rgba(167, 230, 245, 0.75) 0%, rgba(176, 168, 245, 0.4) 48%, transparent 80%),
+    radial-gradient(42% 48% at 88% 48%, rgba(155, 114, 242, 0.36) 0%, rgba(56, 189, 248, 0.14) 55%, transparent 80%),
+    linear-gradient(115deg, #d7c7e9 0%, #8399d8 24%, #3c4882 52%, #141c38 78%, #0a1024 100%);
+}
+
+/* Inner window atmospheric gradient — Theme 1: شفق قطبی (Aurora Default) */
+.taskline-window-atmosphere,
+.mesh-theme-aurora {
+  background:
+    radial-gradient(52% 60% at 8% 12%, rgba(247, 200, 226, 0.85) 0%, rgba(226, 188, 238, 0.48) 46%, transparent 76%),
+    radial-gradient(46% 54% at 26% 18%, rgba(142, 236, 244, 0.78) 0%, rgba(147, 197, 253, 0.34) 55%, transparent 82%),
+    radial-gradient(44% 56% at 44% 38%, rgba(144, 112, 232, 0.62) 0%, rgba(92, 108, 196, 0.35) 54%, transparent 82%),
+    radial-gradient(48% 58% at 14% 86%, rgba(152, 228, 238, 0.74) 0%, rgba(188, 182, 242, 0.42) 52%, transparent 82%),
+    radial-gradient(44% 62% at 72% 42%, rgba(44, 62, 106, 0.86) 0%, rgba(25, 36, 68, 0.92) 58%, rgba(17, 24, 48, 0.96) 100%),
+    linear-gradient(108deg, #d8d3eb 0%, #a5b4dc 28%, #475382 54%, #1f2b4b 76%, #141d38 100%);
+}
+
+/* Theme 2: اقیانوس تیره (Deep Midnight Blue / Teal) */
+.mesh-theme-ocean {
+  background:
+    radial-gradient(50% 56% at 12% 16%, rgba(56, 189, 248, 0.65) 0%, rgba(14, 165, 233, 0.28) 48%, transparent 78%),
+    radial-gradient(48% 54% at 32% 78%, rgba(45, 212, 191, 0.56) 0%, rgba(20, 184, 166, 0.22) 52%, transparent 80%),
+    radial-gradient(46% 56% at 54% 36%, rgba(30, 64, 175, 0.65) 0%, rgba(15, 23, 42, 0.4) 58%, transparent 84%),
+    radial-gradient(50% 64% at 84% 48%, rgba(12, 34, 68, 0.92) 0%, rgba(6, 18, 42, 0.96) 62%, #040c1e 100%),
+    linear-gradient(115deg, #22668d 0%, #15426b 32%, #0e2954 62%, #06132b 100%);
+}
+
+/* Theme 3: غروب کیهانی (Warm Violet / Amber / Rose) */
+.mesh-theme-sunset {
+  background:
+    radial-gradient(52% 58% at 12% 16%, rgba(251, 191, 36, 0.72) 0%, rgba(251, 146, 60, 0.34) 48%, transparent 78%),
+    radial-gradient(48% 54% at 28% 72%, rgba(244, 114, 182, 0.72) 0%, rgba(225, 29, 72, 0.26) 52%, transparent 80%),
+    radial-gradient(48% 58% at 52% 38%, rgba(147, 51, 234, 0.62) 0%, rgba(88, 28, 135, 0.36) 56%, transparent 82%),
+    radial-gradient(46% 62% at 82% 48%, rgba(56, 22, 68, 0.9) 0%, rgba(32, 14, 48, 0.95) 62%, #140921 100%),
+    linear-gradient(115deg, #e7a189 0%, #a95c8a 34%, #4f2568 64%, #1a0d2e 100%);
+}
+
+/* Theme 4: خاکستری مینیمال (Pure Monochrome Dark Slate) */
+.mesh-theme-monochrome {
+  background:
+    radial-gradient(50% 56% at 14% 18%, rgba(226, 232, 240, 0.45) 0%, rgba(148, 163, 184, 0.2) 48%, transparent 78%),
+    radial-gradient(46% 54% at 28% 82%, rgba(148, 163, 184, 0.38) 0%, rgba(71, 85, 105, 0.22) 54%, transparent 82%),
+    radial-gradient(44% 58% at 56% 40%, rgba(51, 65, 85, 0.65) 0%, rgba(30, 41, 59, 0.45) 56%, transparent 84%),
+    linear-gradient(118deg, #64748b 0%, #334155 34%, #1e293b 65%, #090d16 100%);
+}
+
+@layer components {
+  .taskline-blur {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+/* Subtle architectural frosted glass highlight layers */
+@layer components {
+  .glass-specular-top {
+    position: relative;
+  }
+
+  .glass-specular-top::before {
+    content: "";
+    position: absolute;
+    inset-inline: 14%;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 28%,
+      rgba(165, 243, 252, 0.85) 50%,
+      rgba(232, 192, 255, 0.65) 72%,
+      transparent 100%
+    );
+    z-index: 4;
+  }
+
+  /* 2px optical refraction gradient border: bright at top-left & top-right corners, fading smoothly toward the bottom */
+  .glass-refraction-border {
+    position: relative;
+  }
+
+  .glass-refraction-border::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    background:
+      radial-gradient(
+        95% 58% at 0% 0%,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(165, 243, 252, 0.42) 34%,
+        transparent 70%
+      ),
+      radial-gradient(
+        95% 58% at 100% 0%,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(232, 192, 255, 0.44) 34%,
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(255, 255, 255, 0.18) 44%,
+        rgba(255, 255, 255, 0.05) 78%,
+        rgba(255, 255, 255, 0.015) 100%
+      );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 300ms ease, filter 300ms ease;
+  }
+
+  .glass-refraction-border-bright::after {
+    background:
+      radial-gradient(
+        105% 64% at 0% 0%,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(165, 243, 252, 0.56) 36%,
+        transparent 72%
+      ),
+      radial-gradient(
+        105% 64% at 100% 0%,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(232, 192, 255, 0.56) 36%,
+        transparent 72%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.24) 46%,
+        rgba(255, 255, 255, 0.07) 80%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+  }
+}
+
+/* Prismatic iridescent border glow for featured CTA & active controls */
+.glass-glow-cta {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(192, 132, 252, 0.16) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 0 rgba(196, 181, 253, 0.25),
+    0 10px 28px -8px rgba(15, 23, 42, 0.45),
+    0 0 22px -6px rgba(103, 232, 249, 0.42),
+    0 0 26px -10px rgba(216, 180, 254, 0.48);
+}
+
+.glass-glow-cta::before {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  top: -1px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(103, 232, 249, 0.95) 45%,
+    rgba(255, 255, 255, 0.95) 55%,
+    transparent 100%
+  );
+  filter: blur(0.4px);
+  pointer-events: none;
+}
+
+.glass-glow-cta::after {
+  content: "";
+  position: absolute;
+  inset-inline: 22%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 121, 249, 0.85) 50%,
+    transparent 100%
+  );
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+
+/* Segmented control iridescent active pill */
+.glass-segmented-active {
+  background: linear-gradient(
+    95deg,
+    rgba(216, 180, 254, 0.88) 0%,
+    rgba(186, 230, 253, 0.84) 52%,
+    rgba(165, 243, 252, 0.92) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    0 6px 24px -4px rgba(125, 211, 252, 0.48),
+    0 0 18px -4px rgba(192, 132, 252, 0.42);
+}
+
+/* Ultra-subtle film grain overlay so translucent glass looks genuinely tactile */
+.glass-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Subtle glass scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+/* Hide scrollbars cleanly for horizontal pill strips on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

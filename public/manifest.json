@@ -1,0 +1,27 @@
+{
+  "name": "مدیریت وظایف تسک‌لاین - TaskLine",
+  "short_name": "تسک‌لاین",
+  "description": "اپلیکیشن مینیمال و آینده‌نگر مدیریت وظایف شخصی و تیمی با طراحی گلس‌مورفیسم",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1024",
+  "theme_color": "#141d38",
+  "icons": [
+    {
+      "src": "/logo-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
